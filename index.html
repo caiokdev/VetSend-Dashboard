@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetSend | Painel da Campanha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="ri-heart-pulse-fill"></i>
+                </div>
+                <span>VetSend</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="view-home">
+                    <i class="ri-rocket-line"></i> <span>Home (Disparos)</span>
+                </button>
+                <button class="nav-item" data-target="view-clients">
+                    <i class="ri-contacts-book-2-line"></i> <span>Base de Clientes</span>
+                </button>
+                <button class="nav-item" data-target="view-templates">
+                    <i class="ri-message-3-line"></i> <span>Meus Templates</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline-full"><i class="ri-logout-box-r-line"></i> Sair</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- VIEW 1: HOME (DISPAROS) -->
+            <div id="view-home" class="view active">
+                <header class="campaign-header">
+                    <div class="campaign-title-block">
+                        <span class="breadcrumb">Campanha em Andamento</span>
+                        <h1 class="campaign-title">
+                            Lembrete de Vacina V10
+                        </h1>
+                    </div>
+                    
+                    <div class="campaign-controls panel-box">
+                        <div class="status-group">
+                            <span class="status-dot"></span>
+                            <span class="status-text" id="statusLabel">LIGADO</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="campaignToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </header>
+
+                <span class="section-divider">Métricas em Tempo Real</span>
+
+                <!-- Metrics Grid -->
+                <section class="metrics-grid">
+                    <div class="metric-card border-blue">
+                        <div class="metric-icon bg-blue"><i class="ri-group-line"></i></div>
+                        <div class="metric-data">
+                            <h3>Total na Lista</h3>
+                            <p class="metric-value">345</p>
+                        </div>
+                    </div>
+                    <div class="metric-card border-green">
+                        <div class="metric-icon bg-green"><i class="ri-check-double-line"></i></div>
+                        <div class="metric-data">
+                            <h3>Já Disparados</h3>
+                            <p class="metric-value text-green">215</p>
+                        </div>
+                    </div>
+                    <div class="metric-card border-yellow">
+                        <div class="metric-icon bg-yellow"><i class="ri-time-line"></i></div>
+                        <div class="metric-data">
+                            <h3>Pendentes</h3>
+                            <p class="metric-value text-yellow">118</p>
+                        </div>
+                    </div>
+                    <div class="metric-card border-red">
+                        <div class="metric-icon bg-red"><i class="ri-error-warning-line"></i></div>
+                        <div class="metric-data">
+                            <h3>Falhas / Erros</h3>
+                            <p class="metric-value text-red">12</p>
+                        </div>
+                    </div>
+                </section>
+
+                <span class="section-divider">Criação de Novo Template</span>
+
+                <!-- Message Configuration Only -->
+                <section class="panel-box message-config">
+                    <div class="panel-header">
+                        <div class="header-title">
+                            <i class="ri-whatsapp-line icon-primary"></i>
+                            <h2>Template do WhatsApp</h2>
+                        </div>
+                        <div class="header-actions">
+                            <span class="char-count" id="charCount">0/1000 MAX</span>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-body list-manager">
+                        <div class="message-editor-grid">
+                            
+                            <!-- Editor Column -->
+                            <div class="editor-col">
+                                <div class="tags-container">
+                                    <span class="tag-instruction">Injetar Variáveis na Mensagem:</span>
+                                    <div class="tags-list">
+                                        <button class="variable-tag" data-tag="{nome_do_tutor}">
+                                            <i class="ri-user-line"></i> Tutor
+                                        </button>
+                                        <button class="variable-tag" data-tag="{nome_do_pet}">
+                                            <i class="ri-aliens-line"></i> Nome do Pet
+                                        </button>
+                                        <button class="variable-tag" data-tag="{data_da_vacina}">
+                                            <i class="ri-calendar-line"></i> Data da Vacina
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="textarea-wrapper">
+                                    <textarea id="messageTemplate" placeholder="Escreva a mensagem aqui... Use as variáveis acima." rows="8">Olá {nome_do_tutor}! Passando para lembrar que a vacina V10 do seu pet, {nome_do_pet}, está programada para {data_da_vacina}. 
+
+Responderemos esta mensagem para reagendar caso precise. Equipe VetCare!</textarea>
+                                </div>
+                                
+                                <div class="media-attachment-box">
+                                    <div class="media-header">
+                                        <span><i class="ri-image-add-line"></i> Anexar Imagem ou Arquivo (Opcional)</span>
+                                        <button class="btn btn-primary-outline btn-sm" id="uploadBtn">
+                                            <i class="ri-upload-2-line"></i> Escolher Arquivo
+                                        </button>
+                                        <input type="file" id="fileInput" accept="image/*" hidden>
+                                    </div>
+                                    <div class="media-preview hidden" id="mediaPreview">
+                                        <img src="" alt="Preview" id="previewImg">
+                                        <div class="media-info">
+                                            <span class="media-name" id="previewName">cartaz-v10.jpg</span>
+                                            <button class="btn-icon text-red" id="removeMediaBtn"><i class="ri-close-line"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Simulated Phone Preview Column -->
+                            <div class="preview-col">
+                                <div class="phone-mockup">
+                                    <div class="phone-header">
+                                        <div class="phone-contact">
+                                            <div class="phone-avatar"><i class="ri-user-smile-fill"></i></div>
+                                            <div class="phone-name">Cliente VetCare</div>
+                                        </div>
+                                    </div>
+                                    <div class="phone-body">
+                                        <div class="chat-bubble">
+                                            <div id="mockupImageContainer" class="hidden">
+                                                <img src="" id="mockupImg" class="chat-img-preview" alt="Attachment">
+                                            </div>
+                                            <div id="mockupText" class="chat-text">
+                                                Olá <strong>João</strong>! Passando para lembrar que a vacina V10 do seu pet, <strong>Rex</strong>, está programada para <strong>15/10/2023</strong>. 
+                                                <br><br>
+                                                Responderemos esta mensagem para reagendar caso precise. Equipe VetCare!
+                                            </div>
+                                            <span class="chat-time">AGORA</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="panel-footer justify-between">
+                        <div class="approval-warning">
+                            <i class="ri-information-line"></i>
+                            <div class="approval-texts">
+                                <strong>Aprovação da Meta Obrigatória</strong>
+                                <span>A aprovação do template pelo WhatsApp pode levar de 5 minutos a 24 horas.</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="saveTemplateBtn">
+                            <i class="ri-send-plane-fill"></i> Enviar Template para Análise
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW 2: CLIENT BASE -->
+            <div id="view-clients" class="view hidden">
+                <header class="campaign-header">
+                    <div class="campaign-title-block">
+                        <span class="breadcrumb">Gerenciamento / Lista de Clientes</span>
+                        <h1 class="campaign-title">
+                            Base de Clientes
+                            <span class="badge badge-tag">345 Contatos Ativos</span>
+                        </h1>
+                    </div>
+                    
+                    <div class="campaign-controls">
+                        <button class="btn btn-primary-outline" id="addSingleClientBtn">
+                            <i class="ri-user-add-line"></i> Add Cliente
+                        </button>
+                        <button class="btn btn-primary" id="bulkImportBtn">
+                            <i class="ri-file-excel-2-line"></i> Importar (CSV/Excel)
+                        </button>
+                    </div>
+                </header>
+
+                <div class="bulk-action-bar hidden" id="bulkActionBar" style="margin-top: 24px;">
+                    <div class="bulk-info">
+                        <span class="number-selected">0</span> clientes selecionados
+                    </div>
+                    <div class="bulk-actions">
+                        <button class="btn btn-secondary btn-sm" id="cancelSelectionBtn">Cancelar</button>
+                        <button class="btn btn-danger btn-sm" id="deleteSelectedBtn">
+                            <i class="ri-delete-bin-line"></i> Excluir Selecionados
+                        </button>
+                    </div>
+                </div>
+
+                <section class="panel-box mt-24">
+                    <div class="table-container full-height-table">
+                        <table class="contacts-table" id="clientsTable">
+                            <thead>
+                                <tr>
+                                    <th width="40"><input type="checkbox" id="selectAllCheckbox" class="checkbox-custom"></th>
+                                    <th>Status Geral</th>
+                                    <th>Nome do Tutor</th>
+                                    <th>Nome do Pet</th>
+                                    <th>Data Vacina</th>
+                                    <th>WhatsApp</th>
+                                    <th width="80" class="text-right">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="client-row">
+                                    <td><input type="checkbox" class="row-checkbox checkbox-custom"></td>
+                                    <td><span class="status-badge success"><i class="ri-check-line"></i> Enviado</span></td>
+                                    <td class="tutor-name font-bold">Ana Lúcia Miranda</td>
+                                    <td class="pet-name">Mel <span class="text-muted">(Cão)</span></td>
+                                    <td>15/10/2023</td>
+                                    <td class="font-mono">(11) 98765-4321</td>
+                                    <td class="text-right"><button class="btn-icon delete-row"><i class="ri-delete-bin-6-line"></i></button></td>
+                                </tr>
+                                <tr class="client-row">
+                                    <td><input type="checkbox" class="row-checkbox checkbox-custom"></td>
+                                    <td><span class="status-badge success"><i class="ri-check-line"></i> Enviado</span></td>
+                                    <td class="tutor-name font-bold">Carlos Mendes</td>
+                                    <td class="pet-name">Mia <span class="text-muted">(Gato)</span></td>
+                                    <td>15/10/2023</td>
+                                    <td class="font-mono">(11) 91234-5678</td>
+                                    <td class="text-right"><button class="btn-icon delete-row"><i class="ri-delete-bin-6-line"></i></button></td>
+                                </tr>
+                                <tr class="client-row row-error">
+                                    <td><input type="checkbox" class="row-checkbox checkbox-custom"></td>
+                                    <td><span class="status-badge error"><i class="ri-error-warning-line"></i> Falhou</span></td>
+                                    <td class="tutor-name font-bold">Roberto Dias</td>
+                                    <td class="pet-name">Nina <span class="text-muted">(Gato)</span></td>
+                                    <td>16/10/2023</td>
+                                    <td class="font-mono error-text">Número Inválido</td>
+                                    <td class="text-right"><button class="btn-icon delete-row"><i class="ri-delete-bin-6-line"></i></button></td>
+                                </tr>
+                                <tr class="client-row">
+                                    <td><input type="checkbox" class="row-checkbox checkbox-custom"></td>
+                                    <td><span class="status-badge warning"><i class="ri-loader-4-line"></i> Na Fila</span></td>
+                                    <td class="tutor-name font-bold">Juliana Souza</td>
+                                    <td class="pet-name">Bidu <span class="text-muted">(Cão)</span></td>
+                                    <td>16/10/2023</td>
+                                    <td class="font-mono">(21) 99876-5432</td>
+                                    <td class="text-right"><button class="btn-icon delete-row"><i class="ri-delete-bin-6-line"></i></button></td>
+                                </tr>
+                                <tr class="client-row">
+                                    <td><input type="checkbox" class="row-checkbox checkbox-custom"></td>
+                                    <td><span class="status-badge warning"><i class="ri-loader-4-line"></i> Na Fila</span></td>
+                                    <td class="tutor-name font-bold">Fernanda Costa</td>
+                                    <td class="pet-name">Snoop <span class="text-muted">(Cão)</span></td>
+                                    <td>17/10/2023</td>
+                                    <td class="font-mono">(31) 97777-8888</td>
+                                    <td class="text-right"><button class="btn-icon delete-row"><i class="ri-delete-bin-6-line"></i></button></td>
+                                </tr>
+                                <tr class="client-row">
+                                    <td><input type="checkbox" class="row-checkbox checkbox-custom"></td>
+                                    <td><span class="status-badge warning"><i class="ri-loader-4-line"></i> Na Fila</span></td>
+                                    <td class="tutor-name font-bold">Marcos Valério</td>
+                                    <td class="pet-name">Thor <span class="text-muted">(Cão)</span></td>
+                                    <td>17/10/2023</td>
+                                    <td class="font-mono">(41) 95555-1234</td>
+                                    <td class="text-right"><button class="btn-icon delete-row"><i class="ri-delete-bin-6-line"></i></button></td>
+                                </tr>
+                                <tr class="client-row">
+                                    <td><input type="checkbox" class="row-checkbox checkbox-custom"></td>
+                                    <td><span class="status-badge warning"><i class="ri-loader-4-line"></i> Na Fila</span></td>
+                                    <td class="tutor-name font-bold">Patrícia Galdino</td>
+                                    <td class="pet-name">Lola <span class="text-muted">(Cão)</span></td>
+                                    <td>18/10/2023</td>
+                                    <td class="font-mono">(11) 93322-1144</td>
+                                    <td class="text-right"><button class="btn-icon delete-row"><i class="ri-delete-bin-6-line"></i></button></td>
+                                </tr>
+                                <tr class="client-row row-error">
+                                    <td><input type="checkbox" class="row-checkbox checkbox-custom"></td>
+                                    <td><span class="status-badge error"><i class="ri-error-warning-line"></i> Falhou</span></td>
+                                    <td class="tutor-name font-bold">Thiago Naves</td>
+                                    <td class="pet-name">Simba <span class="text-muted">(Gato)</span></td>
+                                    <td>18/10/2023</td>
+                                    <td class="font-mono error-text">Sem WhatsApp</td>
+                                    <td class="text-right"><button class="btn-icon delete-row"><i class="ri-delete-bin-6-line"></i></button></td>
+                                </tr>
+                                <tr class="client-row">
+                                    <td><input type="checkbox" class="row-checkbox checkbox-custom"></td>
+                                    <td><span class="status-badge warning"><i class="ri-loader-4-line"></i> Na Fila</span></td>
+                                    <td class="tutor-name font-bold">Letícia Oliveira</td>
+                                    <td class="pet-name">Belinha <span class="text-muted">(Cão)</span></td>
+                                    <td>19/10/2023</td>
+                                    <td class="font-mono">(51) 92222-3333</td>
+                                    <td class="text-right"><button class="btn-icon delete-row"><i class="ri-delete-bin-6-line"></i></button></td>
+                                </tr>
+                                <tr class="client-row">
+                                    <td><input type="checkbox" class="row-checkbox checkbox-custom"></td>
+                                    <td><span class="status-badge warning"><i class="ri-loader-4-line"></i> Na Fila</span></td>
+                                    <td class="tutor-name font-bold">Renato Silva</td>
+                                    <td class="pet-name">Zeus <span class="text-muted">(Cão)</span></td>
+                                    <td>20/10/2023</td>
+                                    <td class="font-mono">(61) 98888-7777</td>
+                                    <td class="text-right"><button class="btn-icon delete-row"><i class="ri-delete-bin-6-line"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW 3: TEMPLATES -->
+            <div id="view-templates" class="view hidden">
+                <header class="campaign-header">
+                    <div class="campaign-title-block">
+                        <span class="breadcrumb">Gerenciamento / Templates</span>
+                        <h1 class="campaign-title">
+                            Meus Templates
+                            <span class="badge badge-tag">Histórico</span>
+                        </h1>
+                    </div>
+                    <button class="btn btn-primary" onclick="document.querySelector('[data-target=\'view-home\']').click()">
+                        <i class="ri-add-line"></i> Criar Novo Template
+                    </button>
+                </header>
+
+                <div class="templates-grid mt-24">
+                    <!-- Template 1 -->
+                    <div class="panel-box template-card">
+                        <div class="template-header border-green">
+                            <span class="status-badge success"><i class="ri-check-line"></i> Aprovado</span>
+                            <span class="text-muted font-mono" style="font-size: 0.8rem;">Atualizado há 2 dias</span>
+                        </div>
+                        <div class="template-body">
+                            <h3>Lembrete de Vacina V10</h3>
+                            <p class="template-preview">Olá {nome_do_tutor}! Passando para lembrar que a vacina V10 do seu pet, {nome_do_pet}, está programada para {data_da_vacina}.</p>
+                        </div>
+                        <div class="template-footer">
+                            <span class="badge bg-panel"><i class="ri-image-line"></i> Com Imagem</span>
+                            <button class="btn-icon"><i class="ri-edit-line"></i> Usar</button>
+                        </div>
+                    </div>
+
+                    <!-- Template 2 -->
+                    <div class="panel-box template-card">
+                        <div class="template-header border-yellow">
+                            <span class="status-badge warning"><i class="ri-time-line"></i> Em Análise</span>
+                            <span class="text-muted font-mono" style="font-size: 0.8rem;">Enviado há 2 horas</span>
+                        </div>
+                        <div class="template-body">
+                            <h3>Promoção Cão e Gato Outubro</h3>
+                            <p class="template-preview">Oi {nome_do_tutor}, esse mês estamos com 20% OFF no banho e tosa para o {nome_do_pet}! Agende agora mesmo.</p>
+                        </div>
+                        <div class="template-footer">
+                            <span class="badge bg-panel"><i class="ri-text"></i> Apenas Texto</span>
+                            <button class="btn-icon transition-muted disabled"><i class="ri-edit-line"></i> Usar</button>
+                        </div>
+                    </div>
+
+                    <!-- Template 3 -->
+                    <div class="panel-box template-card">
+                        <div class="template-header border-red">
+                            <span class="status-badge error"><i class="ri-error-warning-line"></i> Rejeitado</span>
+                            <span class="text-muted font-mono" style="font-size: 0.8rem;">Há 5 dias</span>
+                        </div>
+                        <div class="template-body">
+                            <h3>Aviso Venda de Animais</h3>
+                            <p class="template-preview">Temos novos filhotes de Golden Retriever disponíveis para adoção/venda!</p>
+                            <div class="rejection-reason mt-12">
+                                <i class="ri-alert-line"></i> Violação das Políticas de Comércio da Meta. Venda de animais não é permitida.
+                            </div>
+                        </div>
+                        <div class="template-footer">
+                            <span class="badge bg-panel"><i class="ri-text"></i> Apenas Texto</span>
+                            <button class="btn-icon text-red"><i class="ri-delete-bin-line"></i> Apagar</button>
+                        </div>
+                    </div>
+
+                    <!-- Template 4 -->
+                    <div class="panel-box template-card">
+                        <div class="template-header border-green">
+                            <span class="status-badge success"><i class="ri-check-line"></i> Aprovado</span>
+                            <span class="text-muted font-mono" style="font-size: 0.8rem;">Há 20 dias</span>
+                        </div>
+                        <div class="template-body">
+                            <h3>Feliz Aniversário Pet</h3>
+                            <p class="template-preview">Parabéns pro {nome_do_pet}! Desejamos muitos anos de vida e biscoitos. 🎉</p>
+                        </div>
+                        <div class="template-footer">
+                            <span class="badge bg-panel"><i class="ri-image-line"></i> Com Imagem</span>
+                            <button class="btn-icon"><i class="ri-edit-line"></i> Usar</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Notification Toast (Mock) -->
+    <div id="toast" class="toast hidden">
+        <i class="ri-checkbox-circle-fill"></i> <span id="toastMsg">Ação concluída.</span>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
